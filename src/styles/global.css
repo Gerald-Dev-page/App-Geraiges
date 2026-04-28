@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-main text-content-main font-sans antialiased overflow-x-hidden;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-content-heading;
+  }
+
+  /* Scrollbar Dark */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-main;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-bright;
+  }
+}
+
+@layer components {
+  /* Componentes base estandarizados para mantener consistencia */
+  .input-base {
+    @apply bg-dark-main border border-dark-border rounded-lg px-3.5 py-2.5 text-content-main text-sm outline-none transition-all duration-300 ease-custom-ease focus:border-brand-bright focus:ring-[3px] focus:ring-brand-bright/15 placeholder:text-content-muted placeholder:opacity-60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-gradient-to-br from-brand to-brand-bright text-white text-sm font-semibold px-5 py-2.5 rounded-lg border-none cursor-pointer transition-all duration-300 ease-custom-ease hover:opacity-90 hover:shadow-glow hover:-translate-y-[1px];
+  }
+
+  .card-base {
+    @apply bg-dark-card rounded-xl shadow-sm-custom p-6 border border-dark-border w-full transition-all duration-300 ease-custom-ease hover:border-brand-bright/40 hover:shadow-glow hover:-translate-y-[1px];
+  }
+}
